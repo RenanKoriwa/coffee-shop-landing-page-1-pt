@@ -1,20 +1,57 @@
-/**
- * Explore Component
- * 
- * Showcases different coffee types and varieties.
- * Features:
- * - Three-column layout: Left items, Center image, Right items
- * - Parallax effect on center image using Locomotive Scroll
- * - Responsive: Stacks vertically on mobile, horizontal on desktop
- * - Each side displays 2 coffee type items
- */
+"use client";
 
 import Image from "next/image";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ExploreItem from "./ExploreItem";
 
 const Explore = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const imageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Entrance animation
+    if (sectionRef.current) {
+      gsap.fromTo(
+        sectionRef.current,
+        { y: 100, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1.2,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%",
+          },
+        }
+      );
+    }
+
+    // Parallax effect for the image
+    if (imageRef.current) {
+      gsap.fromTo(
+        imageRef.current,
+        { y: -30 },
+        {
+          y: 30,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        }
+      );
+    }
+  }, []);
+
   return (
-    <section className="py-12 xl:py-0 xl:h-[90vh] xl:w-screen">
+    <section ref={sectionRef} className="py-12 xl:py-0 xl:h-[90vh] xl:w-screen">
       <div className="container mx-auto xl:w-full xl:h-full flex xl:justify-center xl:items-center">
         {/* Three-column layout: Left | Center | Right */}
         <div className="w-full flex flex-col lg:flex-row gap-12 xl:gap-20">
@@ -25,9 +62,9 @@ const Explore = () => {
               itemCSS="xl:text-right xl:items-end" // Right-align on desktop
               icon="coffee-1.svg"
               text={{
-                title: "Rich Espresso Blends",
+                title: "Blends Ricos de Espresso",
                 description:
-                  "Indulge in the deep, robust flavors of our expertly crafted espresso blends. Perfect for a quick pick-me-up or a leisurely afternoon treat.",
+                  "Entregue-se aos sabores profundos e robustos dos nossos blends de espresso preparados por especialistas. Perfeito para dar aquela energia rápida ou para curtir uma tarde tranquila.",
               }}
             />
             {/* Item 2: Classic Drip Coffee */}
@@ -35,16 +72,16 @@ const Explore = () => {
               itemCSS="xl:text-right xl:items-end"
               icon="coffee-2.svg"
               text={{
-                title: "Classic Drip Coffee",
+                title: "Clássico Café Coado",
                 description:
-                  "Enjoy the comforting taste of our classic drip coffee, brewed to perfection. A timeless choice for coffee enthusiasts who appreciate simplicity.",
+                  "Aproveite o sabor reconfortante do nosso clássico café coado, preparado com perfeição. Uma escolha atemporal para os apaixonados por café que valorizam a simplicidade.",
               }}
             />
           </div>
           
           {/* Center Column - Coffee cup image with parallax effect (desktop only) */}
           <div className="hidden xl:flex justify-center">
-            <div className="relative w-[322px] h-[580px]">
+            <div ref={imageRef} className="relative w-[322px] h-[580px]">
               <Image
                 src="/assets/explore/cup.png"
                 fill
@@ -52,8 +89,6 @@ const Explore = () => {
                 className="object-cover"
                 quality={100}
                 priority // Priority loading for above-the-fold image
-                data-scroll         // Locomotive Scroll: enables parallax
-                data-scroll-speed="0.1" // Very slow parallax (0.1x scroll speed)
               />
             </div>
           </div>
@@ -64,9 +99,9 @@ const Explore = () => {
               itemCSS="xl:text-left items-start" // Left-align on desktop
               icon="coffee-3.svg"
               text={{
-                title: "Smooth Cold Brews",
+                title: "Cold Brews Suaves",
                 description:
-                  "Refresh yourself with our smooth and invigorating cold brew options. Ideal for those warm days when you need a cool, caffeinated boost.",
+                  "Refresque-se com as nossas opções suaves e revigorantes de cold brew. Ideal para aqueles dias quentes quando você precisa de um up refrescante com cafeína.",
               }}
             />
             {/* Item 4: Flavorful Latte Varieties */}
@@ -74,9 +109,9 @@ const Explore = () => {
               itemCSS="xl:text-left items-start"
               icon="coffee-4.svg"
               text={{
-                title: "Flavorful Latte Varieties",
+                title: "Variedade de Lattes Saborosos",
                 description:
-                  "Experience the rich and creamy flavors of our diverse latte selections. From vanilla to caramel, we have a latte to suit every taste.",
+                  "Experimente os sabores ricos e cremosos da nossa seleção diversificada de lattes. Da baunilha ao caramelo, temos um latte que combina com todos os gostos.",
               }}
             />
           </div>

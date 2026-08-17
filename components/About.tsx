@@ -22,21 +22,21 @@ import Image from "next/image";
 const data = [
   {
     imgSrc: "/assets/about/photo-1.jpg",
-    title: "Our Journey",
+    title: "Nossa Jornada",
     description:
-      "Founded in 2000, Zenbrew started as a small café with a vision for exceptional coffee. Now a beloved brand, we're known for quality and sustainability. Driven by passion, we create memorable coffee experiences. Join us in exploring coffee, one cup at a time.",
+      "Fundada em 2000, a Zenbrew começou como uma pequena cafeteria com a visão de servir um café excepcional. Hoje uma marca querida, somos conhecidos pela qualidade e sustentabilidade. Movidos pela paixão, criamos experiências inesquecíveis com o café. Junte-se a nós para explorar o café, uma xícara de cada vez.",
   },
   {
     imgSrc: "/assets/about/photo-2.jpg",
-    title: "Our Promise",
+    title: "Nosso Compromisso",
     description:
-      "At Zenbrew, we promise the finest coffee with a positive impact. We source beans from sustainable farms, respecting people and the planet. Our meticulous roasting ensures a rich, satisfying experience. We are committed to quality, sustainability, and community.",
+      "Na Zenbrew, prometemos o melhor café com um impacto positivo. Buscamos grãos de fazendas sustentáveis, respeitando as pessoas e o planeta. Nossa torra meticulosa garante uma experiência rica e gratificante. Estamos comprometidos com a qualidade, a sustentabilidade e a comunidade.",
   },
   {
     imgSrc: "/assets/about/photo-3.jpg",
-    title: "Our Team",
+    title: "Nossa Equipe",
     description:
-      "At Zenbrew, our dedicated team is behind every great cup. Our skilled baristas and expert roasters work with passion and precision, making each coffee experience special. Meet the people who bring creativity and care to every cup and learn their unique stories.",
+      "Na Zenbrew, nossa equipe dedicada está por trás de cada ótima xícara. Nossos baristas habilidosos e mestres de torra trabalham com paixão e precisão, tornando cada experiência com o café especial. Conheça as pessoas que trazem criatividade e cuidado para cada xícara e conheça suas histórias únicas.",
   },
 ];
 
@@ -123,7 +123,7 @@ const About = () => {
                         {item.description}
                       </p>
                       {/* Call-to-Action Button */}
-                      <button className="btn">See more</button>
+                      <button className="btn">Ver mais</button>
                     </div>
                   </div>
                   {/* Side Image - Hidden on mobile, shown on xl screens */}

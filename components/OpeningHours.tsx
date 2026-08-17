@@ -1,27 +1,40 @@
-/**
- * OpeningHours Component
- * 
- * Displays business opening hours information.
- * Features:
- * - Two-column layout: Image side (desktop) and Hours side
- * - Background image with overlay on hours side
- * - Badge overlay on image side
- * - Opening hours badge/schedule image
- * - Responsive: Single column on mobile, two columns on desktop
- */
+"use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Badge from "./Badge";
 import Separator from "./Separator";
 
 const OpeningHours = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    if (sectionRef.current) {
+      gsap.fromTo(
+        sectionRef.current,
+        { y: 50, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1.2,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%",
+          },
+        }
+      );
+    }
+  }, []);
+
   return (
-    <section className="flex bg-primary h-[60vh] xl:h-[80vh]">
-      {/* Left Side - Image with Badge Overlay (Hidden on mobile, visible on xl) */}
+    <section ref={sectionRef} className="flex bg-primary h-[60vh] xl:h-[80vh]">
       <div className="hidden relative xl:flex flex-1 justify-center items-center">
-        {/* Dark Overlay - 60% opacity for contrast */}
         <div className="w-full h-full absolute z-40 top-0 bg-black/60" />
-        {/* Background Image */}
         <Image
           src="/assets/opening-hours/img.png"
           fill
@@ -30,25 +43,17 @@ const OpeningHours = () => {
           priority
           className="object-cover"
         />
-        {/* Badge Overlay - Centered over image */}
         <Badge containerStyles="w-[320px] h-[320px] absolute z-40" />
       </div>
 
-      {/* Right Side - Opening Hours Content */}
       <div className="flex-1 bg-opening_hours bg-cover bg-no-repeat flex flex-col justify-center items-center relative">
-        {/* Dark Overlay - 85% opacity for text readability */}
         <div className="w-full h-full absolute top-0 bg-black/[0.85] z-10" />
         
-        {/* Content Container */}
         <div className="z-20 flex flex-col items-center justify-center">
-          {/* Section Title */}
-          <h2 className="h2 text-white mb-4">Opening Hours</h2>
+          <h2 className="h2 text-white mb-4">Horário de Funcionamento</h2>
           
-          {/* Decorative Separator */}
           <Separator bg="accent" />
           
-          {/* Opening Hours Badge/Schedule Image */}
-          {/* Responsive sizing: 300x220 on mobile, 470x280 on desktop */}
           <div className="mt-12 relative w-[300px] h-[220px] xl:w-[470px] xl:h-[280px]">
             <Image
               src="/assets/opening-hours/program-badge.svg"

@@ -17,11 +17,11 @@ import { FaYoutube, FaFacebook, FaTwitter, FaInstagram } from "react-icons/fa";
 
 // Footer navigation links
 const links = [
-  { href: "/", name: "Home" },
-  { href: "/", name: "Explore" },
-  { href: "/", name: "About" },
-  { href: "/", name: "Menu" },
-  { href: "/", name: "Contact" },
+  { href: "/", name: "Início" },
+  { href: "/", name: "Explorar" },
+  { href: "/", name: "Sobre" },
+  { href: "/", name: "Cardápio" },
+  { href: "/", name: "Contato" },
 ];
 
 // Social media icon components
@@ -78,7 +78,7 @@ const Footer = () => {
 
           {/* Copyright Notice */}
           <div className="border-t border-white/10 text-[15px] text-white/70 font-light w-full flex items-center justify-center py-6">
-            <p>&copy; {new Date().getFullYear()}. All reserved.</p>
+            <p>&copy; {new Date().getFullYear()}. Todos os direitos reservados.</p>
           </div>
         </div>
       </div>

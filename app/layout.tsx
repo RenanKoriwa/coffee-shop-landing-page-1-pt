@@ -20,6 +20,7 @@ import { Cormorant_Upright, Open_Sans } from "next/font/google";
 // components
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SmoothScroll from "@/components/SmoothScroll";
 
 // Primary font: Cormorant Upright (elegant serif for headings)
 // Used for titles and headings throughout the site
@@ -54,32 +55,29 @@ export const metadata: Metadata = {
   // Title configuration with template support
   // Template allows child pages to set their own title with site name appended
   title: {
-    default: "Coffee & Joy - Zenbrew | Premium Coffee Shop Experience",
+    default: "Coffee & Joy - Zenbrew | Experiência Premium em Cafeteria",
     template: "%s | Coffee & Joy - Zenbrew", // %s will be replaced with page-specific title
   },
   description:
-    "Experience the joy of exceptional coffee at Zenbrew. We craft every cup with passion and warmth, offering rich espresso blends, classic drip coffee, smooth cold brews, and flavorful latte varieties. Founded in 2000, we're committed to quality, sustainability, and creating memorable coffee experiences.",
+    "Experimente a alegria de um café excepcional na Zenbrew. Preparamos cada xícara com paixão e carinho, oferecendo blends ricos de espresso, o clássico café coado, cold brews suaves e diversas opções saborosas de latte. Fundada em 2000, temos o compromisso com a qualidade, sustentabilidade e em criar experiências memoráveis com o café.",
   keywords: [
-    "coffee shop",
-    "coffee",
-    "cafe",
+    "cafeteria",
+    "café",
     "espresso",
     "latte",
     "cappuccino",
     "cold brew",
-    "coffee bar",
     "zenbrew",
-    "premium coffee",
-    "artisan coffee",
-    "specialty coffee",
-    "coffee roaster",
-    "coffee experience",
-    "sustainable coffee",
-    "coffee menu",
-    "coffee house",
-    "coffee culture",
+    "café premium",
+    "café artesanal",
+    "cafés especiais",
+    "torrefação",
+    "experiência com café",
+    "café sustentável",
+    "menu de cafés",
+    "cultura do café",
     "barista",
-    "coffee beans",
+    "grãos de café",
   ],
   authors: [
     {
@@ -100,9 +98,9 @@ export const metadata: Metadata = {
     locale: "en_US", // Language and region
     url: "https://coffeeshop-ui-1.vercel.app", // Production URL (see README Live Demo)
     siteName: "Coffee & Joy - Zenbrew",
-    title: "Coffee & Joy - Zenbrew | Premium Coffee Shop Experience",
+    title: "Coffee & Joy - Zenbrew | Experiência Premium em Cafeteria",
     description:
-      "Experience the joy of exceptional coffee at Zenbrew. We craft every cup with passion and warmth, offering rich espresso blends, classic drip coffee, smooth cold brews, and flavorful latte varieties.",
+      "Experimente a alegria de um café excepcional na Zenbrew. Preparamos cada xícara com paixão e carinho, oferecendo blends ricos de espresso, o clássico café coado, cold brews suaves e diversas opções saborosas de latte.",
     images: [
       {
         url: "/assets/logo.svg", // Social sharing image (ideal: 1200x630px)
@@ -114,9 +112,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Coffee & Joy - Zenbrew | Premium Coffee Shop Experience",
+    title: "Coffee & Joy - Zenbrew | Experiência Premium em Cafeteria",
     description:
-      "Experience the joy of exceptional coffee at Zenbrew. We craft every cup with passion and warmth, offering rich espresso blends, classic drip coffee, smooth cold brews, and flavorful latte varieties.",
+      "Experimente a alegria de um café excepcional na Zenbrew. Preparamos cada xícara com paixão e carinho, oferecendo blends ricos de espresso, o clássico café coado, cold brews suaves e diversas opções saborosas de latte.",
     images: ["/assets/logo.svg"],
     creator: "@arnobmahmud",
   },
@@ -171,10 +169,12 @@ export default function RootLayout({
     <html lang="en">
       {/* Font variables are applied to body so they're available throughout the app */}
       <body className={`${cormorant_upright.variable} ${open_sans.variable}`}>
-        <Header />
-        {/* {children} renders the page component (e.g., page.tsx content) */}
-        {children}
-        <Footer />
+        <SmoothScroll>
+          <Header />
+          {/* {children} renders the page component (e.g., page.tsx content) */}
+          {children}
+          <Footer />
+        </SmoothScroll>
       </body>
     </html>
   );

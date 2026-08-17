@@ -1,57 +1,47 @@
-/**
- * Testimonials Component
- * 
- * Customer testimonials carousel/slider.
- * Features:
- * - Swiper.js carousel for smooth sliding
- * - Navigation arrows for manual control
- * - Multiple testimonial cards with quotes
- * - Displays customer name and profession
- * - Responsive design
- */
+"use client";
 
-// Swiper React components for carousel functionality
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Swiper, SwiperSlide } from "swiper/react";
-
-// Swiper CSS styles (required for carousel to work properly)
 import "swiper/css";
 import "swiper/css/navigation";
-
-// Swiper modules - Navigation enables prev/next arrow buttons, Autoplay for auto-slide
 import { Navigation, Autoplay } from "swiper/modules";
-
-// React Icons - Quote icon for testimonials
 import { IoMdQuote } from "react-icons/io";
 
-// Testimonials data - Customer reviews
 const testimonials = [
-  {
-    message:
-      "The coffee here is absolutely amazing! The baristas are skilled and the atmosphere is perfect for both work and relaxation.",
-    name: "Alice Johnson",
-    profession: "Graphic Designer",
-  },
-  {
-    message:
-      "I love coming to this cafe. The pastries are always fresh, and the staff is incredibly friendly. It's my go-to spot for meetings.",
-    name: "Michael Lee",
-    profession: "Freelance Writer",
-  },
-  {
-    message:
-      "A hidden gem! The ambiance is cozy, and the menu offers a great variety. The chai latte is a must-try!",
-    name: "Samantha Green",
-    profession: "Marketing Specialist",
-  },
+  { message: "O café daqui é simplesmente sensacional! Os baristas mandam muito bem e o clima é perfeito tanto pra trabalhar quanto pra relaxar.", name: "Alice Johnson", profession: "Designer Gráfico" },
+  { message: "Adoro vir nessa cafeteria. Os doces e pães estão sempre fresquinhos, e o pessoal é super gente boa. É meu ponto de encontro oficial pras reuniões.", name: "Michael Lee", profession: "Redator Freelancer" },
+  { message: "Um achado! O ambiente é super aconchegante e o cardápio tem opções muito boas. O chai latte é imperdível!", name: "Samantha Green", profession: "Especialista em Marketing" },
 ];
 
 const Testimonials = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    if (sectionRef.current) {
+      gsap.fromTo(
+        sectionRef.current,
+        { y: 50, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1.2,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%",
+          },
+        }
+      );
+    }
+  }, []);
+
   return (
-    <section className="h-[60vh] xl:h-[70vh]">
+    <section ref={sectionRef} className="h-[60vh] xl:h-[70vh]">
       <div className="container mx-auto h-full flex items-center">
-        {/* Swiper Carousel Component */}
-        {/* navigation={true}: Shows prev/next arrow buttons */}
-        {/* modules={[Navigation]}: Enables navigation functionality */}
         <Swiper
           navigation={true}
           modules={[Navigation, Autoplay]}
@@ -59,24 +49,15 @@ const Testimonials = () => {
           className="h-[400px]"
         >
           {testimonials.map((person, index) => (
-            // Each testimonial is a slide
             <SwiperSlide key={index} className="w-full h-full">
               <div className="flex justify-center h-full xl:pt-14">
-                {/* Testimonial Card Content */}
                 <div className="max-w-[60%] text-primary">
-                  {/* Quote Icon - Large, centered */}
                   <IoMdQuote className="text-6xl text-primary mb-12 mx-auto" />
-                  
-                  {/* Testimonial Message */}
                   <p className="text-2xl font-secondary text-center mb-8">
                     {person.message}
                   </p>
-                  
-                  {/* Customer Information */}
                   <div className="text-center">
-                    {/* Customer Name - Bold */}
                     <p className="text-xl font-bold mb-1">{person.name}</p>
-                    {/* Customer Profession - Secondary color */}
                     <p className="text-secondary">{person.profession}</p>
                   </div>
                 </div>

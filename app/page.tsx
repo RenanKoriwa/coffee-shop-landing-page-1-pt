@@ -10,8 +10,7 @@
  * Hero -> Explore -> About -> Menu -> Opening Hours -> Testimonials
  */
 
-"use client"; // Required for using React hooks (useEffect)
-import { useEffect } from "react";
+
 // components
 import About from "@/components/About";
 import Explore from "@/components/Explore/Explore";
@@ -21,28 +20,7 @@ import OpeningHours from "@/components/OpeningHours";
 import Testimonials from "@/components/Testimonials";
 
 const Home = () => {
-  /**
-   * Locomotive Scroll Initialization
-   * 
-   * Locomotive Scroll provides smooth scrolling and parallax effects.
-   * It's dynamically imported (code splitting) to reduce initial bundle size
-   * and improve page load performance. The library is only loaded after
-   * the component mounts on the client side.
-   * 
-   * This useEffect runs once when the component mounts (empty dependency array []).
-   * Dynamic import() returns a Promise, so we use async/await to handle it.
-   */
-  useEffect(() => {
-    const loadLocomotiveScroll = async () => {
-      // Dynamic import: loads the module only when needed (lazy loading)
-      const LocomotiveScroll = (await import("locomotive-scroll")).default;
-      // Initialize Locomotive Scroll instance
-      // It automatically detects elements with data-scroll attributes
-      new LocomotiveScroll();
-    };
-
-    loadLocomotiveScroll();
-  }, []); // Empty array means this effect runs only once on mount
+  // Removed locomotive scroll since we use lenis in SmoothScroll
 
   return (
     // overflow-x-hidden prevents horizontal scrolling

@@ -12,7 +12,7 @@
 
 "use client"; // Required for useState and event handlers
 import { useState } from "react";
-import { AnimatePresence } from "framer-motion"; // For exit animations
+
 import Image from "next/image"; // Next.js optimized image component
 import Link from "next/link"; // Next.js client-side navigation
 import Nav from "./Nav/Nav";
@@ -64,9 +64,8 @@ const Header = () => {
         </div>
       </div>
 
-      {/* Navigation Menu - Conditionally rendered with AnimatePresence for exit animations */}
-      {/* mode="wait" ensures exit animation completes before enter animation */}
-      <AnimatePresence mode="wait">{navActive && <Nav />}</AnimatePresence>
+      {/* Navigation Menu */}
+      <Nav navActive={navActive} />
     </header>
   );
 };
